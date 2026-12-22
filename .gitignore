@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CivicEcho downloaded data and generated artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+models/regression/*.joblib
+models/regression/*.metadata.json
+models/regression/model_metadata.json
+reports/regression/*
+!reports/regression/.gitkeep
+reports/classification/*
+!reports/classification/.gitkeep
+reports/figures/*
+!reports/figures/.gitkeep
+reports/figures/regression/*
+*.tmp
+*.part
