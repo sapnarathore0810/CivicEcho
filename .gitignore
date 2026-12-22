@@ -241,3 +241,5 @@ reports/figures/*
 reports/figures/regression/*
 *.tmp
 *.part
+
+/Microsoft/Windows/PowerShell/ModuleAnalysisCache
