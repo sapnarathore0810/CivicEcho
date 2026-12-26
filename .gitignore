@@ -236,9 +236,20 @@ reports/regression/*
 !reports/regression/.gitkeep
 reports/classification/*
 !reports/classification/.gitkeep
+reports/optimization/*
+!reports/optimization/.gitkeep
+reports/final/*
+!reports/final/.gitkeep
 reports/figures/*
 !reports/figures/.gitkeep
 reports/figures/regression/*
+reports/figures/optimization/*
+reports/figures/explainability/*
+reports/figures/final/*
+Microsoft/PowerShell/ModuleAnalysisCache/
+**/ModuleAnalysisCache/
+Microsoft/Windows/PowerShell/ModuleAnalysisCache
+**/ModuleAnalysisCache
 *.tmp
 *.part
 

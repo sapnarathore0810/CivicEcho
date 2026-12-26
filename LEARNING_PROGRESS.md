@@ -93,4 +93,13 @@ The audit found 1,914 duration training labels with closure after the validation
 - Notebooks 15 through 24 are the Stage 3 execution sequence. Reports, metadata, models, and figures are generated under the classification artifact folders and ignored by Git.
 - All tests pass: **25 passed**. All ten notebooks, 15 through 24, executed without cell errors. Model comparison results and full score tables are machine-readable under `reports/classification/`. Learning concepts remain unconfirmed until the student says otherwise.
 
+## Stage 4 implementation status
+
+- Implemented and executed advanced as-of features, custom label-availability purging, training-only feature selection, regression/classification searches, imbalance comparisons, calibration, thresholds, conformal intervals, explainability, model freezing, inference, and aggregate artifacts.
+- The selected duration model improved validation MAE to 42.689 hours versus 44.194 for the global median; final test MAE was 503.895 hours, demonstrating a large temporal/target-tail shift. Test interval coverage was 61.06% for nominal 80% and 72.12% for nominal 90%.
+- Frozen delay and recurrence test average precision was 0.8280 and 0.5163 versus prior-dummy baselines of 0.6451 and 0.4821. Recurrence's first purged temporal fold retained only 96 training rows, so its CV model ranking is unstable.
+- The final test was evaluated once after the frozen manifest. No model selection or threshold changes occurred after test results were observed. Stage 5 is not started.
+- Full suite: **32 passed**. All notebooks 25–35 executed. Stage 4 reports and limitations are in `reports/final/` and `docs/stage4_model_card.md`.
+- Concepts are not marked understood. Mark them understood only after Sapna confirms.
+
 After you review a concept, tell me if you understand it. Nothing above is marked understood until you confirm it.

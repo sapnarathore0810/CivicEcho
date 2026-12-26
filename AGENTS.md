@@ -1,11 +1,11 @@
-# CivicEcho project guidance
+﻿# CivicEcho project guidance
 
 ## Objectives
 Build a beginner-friendly, reproducible supervised-learning project using official NYC 311 service request data. Future goals include regression for resolution duration, classification for delay and reported recurrence, explainability and an application. A recurrence is a repeated report and is not proof the original issue was never resolved.
 
 ## Roadmap
 1. Foundation and data preparation
-2. Regression — completed implementation, student review pending
+2. Regression â€” completed implementation, student review pending
 3. Classification
 4. Optimization and explainability
 5. Application and deployment preparation
@@ -50,3 +50,13 @@ Source: NYC Open Data 311 Service Requests from 2020 to Present, dataset `erm2-n
 - Keep threshold comparisons exploratory. Do not select a production model or threshold during Stage 3.
 - Use algorithm-compatible Naive Bayes inputs and training-only subsets for costly kernel SVM experiments. Do not add ensembles, SMOTE, calibration, or Stage 4/5 work.
 - Save Stage 3 outputs under `models/classification/`, `reports/classification/`, and `reports/figures/classification/`; generated reports and models remain out of Git.
+
+## Stage 4 optimization and inference conventions
+- Use `.\.venv\Scripts\python.exe` explicitly for scripts, tests, and notebooks. Keep the final test partition inaccessible until model choices, calibration, thresholds, intervals, and inference rules are recorded in a frozen manifest.
+- Stage 4 temporal folds are chronological and purge rows by actual closure plus target-specific horizon. Preprocessors, feature selectors, and resamplers fit only within fold training data.
+- For classifier calibration, reserve later eligible Stage 1 training rows separately from base-model search; fit calibration there and use outer validation for calibration-method and threshold comparison. Do not use test data to revise choices.
+- Regression duration predictions and intervals are clipped to nonnegative values at inference. Report raw negative prediction counts and temporal variation. Conformal coverage is a historical diagnostic, not a future guarantee under drift.
+- Historical features must use only events and closures strictly before the request timestamp. Identical-time events cannot contribute to each other. Missing coordinates leave location-history features unknown; history covers only 2023-01-01 through 2023-09-30.
+- Recurrence is a repeated-report proxy, not evidence that a physical issue persisted. Supported complaint categories are Water System and Street Light Condition; other categories and current service patterns are unvalidated.
+- Freeze model artifacts and the selection manifest before the single final test evaluation. Record the manifest hash and do not rerun test evaluation or change selection after viewing test results.
+- Stage 4 reports, figures, serialized models, datasets, and temporary caches stay ignored by Git. Preserve notebooks, source, tests, documentation, and reproduction instructions.
