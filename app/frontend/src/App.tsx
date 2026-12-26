@@ -9,26 +9,36 @@ import {
 const AnalyticsCharts = lazy(() => import('./components/AnalyticsCharts'))
 const AnalyticsMap = lazy(() => import('./components/AnalyticsMap'))
 
-const API = '/api'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') || ''
 
 async function getJson<T>(path: string): Promise<T> {
-  const response = await fetch(`${API}${path}`)
+  const response = await fetch(`${API_BASE}/api${path}`)
   if (!response.ok) throw new Error(`Request failed: ${response.status}`)
   return response.json()
 }
 
 function Shell() {
   const [open, setOpen] = useState(false)
+  const [backendStatus, setBackendStatus] = useState<'checking' | 'online' | 'offline'>('checking')
   const location = useLocation()
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [location.pathname])
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch(`${API_BASE}/api/health`, { signal: controller.signal })
+      .then(response => { if (response.ok) setBackendStatus('online'); else setBackendStatus('offline') })
+      .catch(() => setBackendStatus('offline'))
+    return () => controller.abort()
+  }, [])
   const links = [
     ['/', 'Home'], ['/predict', 'Complaint Prediction'], ['/analytics', 'City Analytics'],
     ['/models', 'Model Performance'], ['/insights', 'Prediction Insights'], ['/about', 'About'],
   ]
   return (
     <div className="app-shell">
+      {backendStatus === 'checking' && <div className="backend-banner">Connecting to the CivicEcho backend… Cold starts may take a moment.</div>}
+      {backendStatus === 'offline' && <div className="backend-banner backend-offline">The CivicEcho backend is unavailable. Check its status or try again; local and remote API configuration may need updating.</div>}
       <header className="topbar">
         <NavLink to="/" className="brand" aria-label="CivicEcho home" onClick={() => setOpen(false)}>
           <span className="brand-mark"><Building2 size={21} /></span>
@@ -164,7 +174,7 @@ function Predict() {
     finally { setLoading(false) }
   }
   async function getJsonObject(path: string, body: any) {
-    const response = await fetch(`${API}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    const response = await fetch(`${API_BASE}/api${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     const data = await response.json()
     if (!response.ok) throw new Error(data.detail || 'Prediction failed')
     return data

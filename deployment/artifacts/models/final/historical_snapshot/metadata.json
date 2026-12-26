@@ -1,0 +1,14 @@
+{
+  "events_rows": 69688,
+  "closure_aggregate_rows": 65117,
+  "created_coverage_start": "2023-01-01 00:02:00+00:00",
+  "created_coverage_end": "2023-09-30 23:59:00+00:00",
+  "contains_request_ids": false,
+  "location_precision": "latitude/longitude rounded to 3 decimals",
+  "same_timestamp_policy": "event counts are stored per exact timestamp; inference includes only timestamps strictly earlier than request time",
+  "history_limits": [
+    "Training history begins at 2023-01-01; zero counts before history coverage mean no observed event in the extract, not no historical event.",
+    "Available data ends at 2023-09-30 and does not establish current NYC operating patterns.",
+    "Coordinate cells are approximate and can combine nearby or separate service locations."
+  ]
+}

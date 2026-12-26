@@ -1,0 +1,48 @@
+{
+  "accuracy": 0.69650128185794,
+  "balanced_accuracy": 0.6071809311448672,
+  "precision": 0.7035772065432321,
+  "recall": 0.915020455873758,
+  "specificity": 0.29934140641597623,
+  "f1": 0.7954880341446064,
+  "f_beta_2": 0.8631411811405637,
+  "macro_f1": 0.6036478604158659,
+  "weighted_f1": 0.6593107309111302,
+  "mcc": 0.27903551029592827,
+  "true_positives": 7828,
+  "true_negatives": 1409,
+  "false_positives": 3298,
+  "false_negatives": 727,
+  "positive_prevalence": 0.6450761574423164,
+  "roc_auc": 0.7430325179418047,
+  "average_precision": 0.8279816025202418,
+  "precision_recall_auc": 0.8505585036304071,
+  "log_loss": 0.5746580425657528,
+  "brier_score": 0.19649393441381696,
+  "sample_size": 13262,
+  "threshold": 0.26,
+  "class_counts": {
+    "0": 4707,
+    "1": 8555
+  },
+  "confusion_matrix": [
+    [
+      1409,
+      3298
+    ],
+    [
+      727,
+      7828
+    ]
+  ],
+  "calibration_method": "isotonic",
+  "dummy_prior_baseline": {
+    "accuracy": 0.3549238425576836,
+    "balanced_accuracy": 0.5,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "average_precision": 0.6450761574423164,
+    "brier_score": 0.25005366675744334,
+    "log_loss": 0.6932545140797234
+  }
+}

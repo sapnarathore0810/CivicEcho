@@ -1,0 +1,28 @@
+{
+  "model_name": "SGDRegressor-enhanced",
+  "method": "split conformal absolute residuals",
+  "calibration_partition": "outer chronological validation; model fitted on training only",
+  "intervals": {
+    "80": {
+      "nominal_coverage": 0.8,
+      "radius_hours": 51.9644172103732,
+      "calibration_empirical_coverage": 0.80011787488423,
+      "mean_width_hours": 62.868230006510124,
+      "calibration_rows": 11877
+    },
+    "90": {
+      "nominal_coverage": 0.9,
+      "radius_hours": 136.92732392598992,
+      "calibration_empirical_coverage": 0.900058937442115,
+      "mean_width_hours": 147.83203011371418,
+      "calibration_rows": 11877
+    }
+  },
+  "postprocessing": "clip point prediction and lower interval bound at zero; upper interval bound at least lower",
+  "final_test_used": false,
+  "limitations": [
+    "Temporal dependence and distribution shift weaken exchangeability assumptions.",
+    "Calibration uses a later-period sample and does not guarantee future coverage.",
+    "Intervals represent model error on the historical development window."
+  ]
+}

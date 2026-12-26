@@ -1,0 +1,26 @@
+[
+  {
+    "borough": "BROOKLYN",
+    "count": 18890
+  },
+  {
+    "borough": "QUEENS",
+    "count": 18719
+  },
+  {
+    "borough": "BRONX",
+    "count": 15007
+  },
+  {
+    "borough": "MANHATTAN",
+    "count": 11503
+  },
+  {
+    "borough": "STATEN ISLAND",
+    "count": 6080
+  },
+  {
+    "borough": "UNSPECIFIED",
+    "count": 134
+  }
+]

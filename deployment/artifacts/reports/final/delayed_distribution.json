@@ -1,0 +1,10 @@
+{
+  "known_rows": 66307,
+  "unknown_rows": 4026,
+  "class_counts": {
+    "0": 29833,
+    "1": 36474
+  },
+  "positive_rate": 0.5500776690243866,
+  "definition": "Project-defined delayed threshold"
+}

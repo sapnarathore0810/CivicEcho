@@ -357,3 +357,18 @@ Artificial Intelligence and Data Science undergraduate.
 - [CivicEcho repository](https://github.com/sapnarathore0810/CivicEcho)
 
 Data source: [NYC 311 Service Requests from 2020 to Present](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9), NYC Open Data dataset `erm2-nwe9`.
+
+## Deployment preparation
+
+Vercel and Render configuration files are included for Stage 6:
+
+- `app/frontend/vercel.json`
+- `render.yaml`
+- `requirements-production.txt`
+- `app/frontend/.env.example`
+
+Set `VITE_API_BASE_URL` on Vercel to the Render API origin. Configure `CIVICECHO_CORS_ORIGINS` on Render with the Vercel origin (comma-separated if needed). No live URL is claimed here.
+
+Deployments should use the minimal `deployment/artifacts/` bundle or a GitHub Release ZIP referenced by `CIVICECHO_ARTIFACT_ARCHIVE_URL`. The archive root must contain `models/` and `reports/`, matching `deployment/artifacts/`.
+
+The deployed archive is currently approximately 10.3 MB. Required public artifacts exclude experimental models and raw datasets.

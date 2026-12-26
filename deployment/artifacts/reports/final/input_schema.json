@@ -1,0 +1,36 @@
+{
+  "required_fields": [
+    "complaint_type",
+    "borough"
+  ],
+  "optional_submission_fields": [
+    "created_date",
+    "agency",
+    "descriptor",
+    "open_data_channel_type",
+    "incident_zip",
+    "council_district",
+    "police_precinct",
+    "latitude",
+    "longitude"
+  ],
+  "supported_complaint_types": [
+    "WATER SYSTEM",
+    "STREET LIGHT CONDITION"
+  ],
+  "unknown_optional_categories": "accepted and handled by fitted one-hot encoders",
+  "history": "strictly past-only from the historical extract; callers may supply an as-of timestamp",
+  "response_fields": [
+    "resolution_duration_hours",
+    "prediction_interval_80_hours",
+    "prediction_interval_90_hours",
+    "delay_probability",
+    "delay_classification",
+    "recurrence_probability",
+    "recurrence_classification",
+    "local_feature_contributions",
+    "model_version",
+    "limitations",
+    "historical_coverage"
+  ]
+}

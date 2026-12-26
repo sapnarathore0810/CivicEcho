@@ -1,0 +1,35 @@
+{
+  "mae": 503.894812968813,
+  "mse": 5234546.619050557,
+  "rmse": 2287.9131581094935,
+  "r2": -0.04736634156529074,
+  "adjusted_r2": NaN,
+  "median_absolute_error": 19.152626077449845,
+  "mape_percent_actual_at_least_one_hour": 136.3694912967853,
+  "mape_sample_size": 10960,
+  "rmsle_nonnegative_predictions": 2.338357359425667,
+  "negative_prediction_count": 0,
+  "raw_negative_predictions": 547,
+  "postprocessed_negative_predictions": 0,
+  "prediction_intervals": {
+    "80": {
+      "coverage": 0.6106167998793546,
+      "mean_width_hours": 67.70761261726999,
+      "sample_size": 13262
+    },
+    "90": {
+      "coverage": 0.721233599758709,
+      "mean_width_hours": 152.68321413350034,
+      "sample_size": 13262
+    }
+  },
+  "sample_size": 13262,
+  "global_median_baseline": {
+    "mae": 509.72629191172774,
+    "rmse": 2292.200008386074
+  },
+  "category_borough_median_baseline": {
+    "mae": 508.4639496305233,
+    "rmse": 2291.3053264203254
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "delayed": {
+    "threshold": 0.26,
+    "calibration": "isotonic",
+    "objective": "maximize F1; break ties by nearest to 0.50",
+    "final_test_used": false
+  },
+  "recurrence_30d": {
+    "threshold": 0.39,
+    "calibration": "sigmoid",
+    "objective": "maximize F1; break ties by nearest to 0.50",
+    "final_test_used": false
+  }
+}

@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
+import urllib.request
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +17,26 @@ from src.inference import CivicEchoPredictor
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "reports" / "final"
+DEPLOYMENT_ROOT = ROOT / "deployment" / "artifacts"
+MODEL_DIR = Path(os.getenv("CIVICECHO_MODEL_DIR", DEPLOYMENT_ROOT / "models" / "final"))
+REPORTS = Path(os.getenv("CIVICECHO_REPORTS_DIR", DEPLOYMENT_ROOT / "reports" / "final"))
+
+
+def ensure_artifacts() -> None:
+    archive_url = os.getenv("CIVICECHO_ARTIFACT_ARCHIVE_URL")
+    if not archive_url:
+        return
+    if (MODEL_DIR / "resolution_model.joblib").exists() and (REPORTS / "dataset_summary.json").exists():
+        return
+    DEPLOYMENT_ROOT.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as temp_dir:
+        archive = Path(temp_dir) / "artifacts.zip"
+        urllib.request.urlretrieve(archive_url, archive)
+        with zipfile.ZipFile(archive) as bundle:
+            bundle.extractall(DEPLOYMENT_ROOT)
+
+
+ensure_artifacts()
 
 
 class PredictionRequest(BaseModel):
@@ -36,15 +60,17 @@ def read_json(name: str) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+cors_origins = os.getenv("CIVICECHO_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
+allowed_origins = [origin.strip() for origin in cors_origins.split(",") if origin.strip()]
 app = FastAPI(title="CivicEcho API", version="1.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-predictor = CivicEchoPredictor(ROOT / "models" / "final")
+predictor = CivicEchoPredictor(MODEL_DIR)
 
 
 @app.get("/api/health")
@@ -119,7 +145,7 @@ def models() -> dict[str, Any]:
         return output
 
     return {
-        "manifest": json.loads((ROOT / "models" / "final" / "model_selection_manifest.json").read_text(encoding="utf-8")),
+        "manifest": json.loads((MODEL_DIR / "model_selection_manifest.json").read_text(encoding="utf-8")),
         "summary": read_json("final_model_summary.json"),
         "comparison": read_json("final_model_comparison.json"),
         "metrics": read_json("final_test_metrics.json"),

@@ -1,0 +1,285 @@
+{
+  "manifest_version": 1,
+  "frozen_at_utc": "2026-12-22T07:44:23.378332+00:00",
+  "status": "frozen_before_final_test_evaluation",
+  "final_test_accessed": false,
+  "dataset": {
+    "source": "NYC 311 historical extract",
+    "rows": 70333,
+    "created_start": "2023-01-01",
+    "created_end": "2023-09-30"
+  },
+  "delay_target_threshold_hours": 6.483333333333333,
+  "feature_schema": [
+    "month_sin",
+    "month_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "hour_sin",
+    "hour_cos",
+    "is_weekend",
+    "latitude",
+    "longitude",
+    "history_observed_days",
+    "history_cold_start",
+    "prior_similar_count",
+    "prior_similar_7d",
+    "prior_similar_14d",
+    "prior_similar_30d",
+    "prior_category_30d",
+    "prior_borough_30d",
+    "prior_city_7d",
+    "prior_city_30d",
+    "prior_category_closed_count",
+    "prior_category_mean_resolution_hours",
+    "prior_location_closed_count",
+    "prior_location_mean_resolution_hours",
+    "complaint_type",
+    "borough",
+    "agency",
+    "descriptor",
+    "open_data_channel_type",
+    "incident_zip",
+    "council_district",
+    "police_precinct",
+    "location_cell",
+    "season"
+  ],
+  "numeric_features": [
+    "month_sin",
+    "month_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "hour_sin",
+    "hour_cos",
+    "is_weekend",
+    "latitude",
+    "longitude",
+    "history_observed_days",
+    "history_cold_start",
+    "prior_similar_count",
+    "prior_similar_7d",
+    "prior_similar_14d",
+    "prior_similar_30d",
+    "prior_category_30d",
+    "prior_borough_30d",
+    "prior_city_7d",
+    "prior_city_30d",
+    "prior_category_closed_count",
+    "prior_category_mean_resolution_hours",
+    "prior_location_closed_count",
+    "prior_location_mean_resolution_hours"
+  ],
+  "categorical_features": [
+    "complaint_type",
+    "borough",
+    "agency",
+    "descriptor",
+    "open_data_channel_type",
+    "incident_zip",
+    "council_district",
+    "police_precinct",
+    "location_cell",
+    "season"
+  ],
+  "feature_engineering": "src.advanced_features.build_advanced_features; strictly prior counts; same-time events excluded; closure aggregates use earlier closures only",
+  "resolution": {
+    "model_name": "SGDRegressor-enhanced",
+    "selection_rule": "minimum outer-validation MAE among candidates within one standard error of the best purged-CV MAE",
+    "cv_best_mae": 73.10176002101242,
+    "one_standard_error_cutoff_mae": 84.03431847788612,
+    "one_standard_error_shortlist": [
+      "SGDRegressor-enhanced",
+      "category_borough_median",
+      "SVR-rbf-subset",
+      "SVR-linear-subset",
+      "Ridge-log1p-original",
+      "global_median",
+      "DecisionTree-enhanced",
+      "category_median",
+      "QuantileMedian-original",
+      "Huber-original",
+      "KNN-original"
+    ],
+    "cv_mae_mean": 73.24193941435873,
+    "cv_mae_std": 18.046764718658917,
+    "validation_mae": 42.6892139347341,
+    "validation_rmse": 94.91628990659164,
+    "validation_r2": -0.1065186806647091,
+    "target_transform": "none",
+    "prediction_postprocessing": "nonnegative clip",
+    "interval_method": "split conformal absolute residual quantiles",
+    "intervals": {
+      "80": {
+        "nominal_coverage": 0.8,
+        "radius_hours": 51.9644172103732,
+        "calibration_empirical_coverage": 0.80011787488423,
+        "mean_width_hours": 62.868230006510124,
+        "calibration_rows": 11877
+      },
+      "90": {
+        "nominal_coverage": 0.9,
+        "radius_hours": 136.92732392598992,
+        "calibration_empirical_coverage": 0.900058937442115,
+        "mean_width_hours": 147.83203011371418,
+        "calibration_rows": 11877
+      }
+    },
+    "artifact": "resolution_model.joblib"
+  },
+  "classification": {
+    "delayed": {
+      "model_name": "DecisionTreeClassifier",
+      "parameters": "{\"model__criterion\": \"entropy\", \"model__max_depth\": 15, \"model__min_samples_leaf\": 100}",
+      "cv_average_precision_mean": 0.75742082157516,
+      "cv_average_precision_std": 0.0078455627706692,
+      "validation_average_precision": 0.6596731749021132,
+      "validation_f1_at_0_5": 0.4994013279634265,
+      "validation_balanced_accuracy_at_0_5": 0.6045702814119507,
+      "calibration_method": "isotonic",
+      "threshold": 0.26,
+      "threshold_objective": "maximum F1 on later chronological validation block; ties nearest to 0.50",
+      "threshold_metrics": {
+        "threshold": 0.26,
+        "precision": 0.5366440603806607,
+        "recall": 0.8611549938564157,
+        "specificity": 0.3145631067961165,
+        "f1": 0.6612305411415864,
+        "f_beta_2": 0.7682430316316944,
+        "balanced_accuracy": 0.5878590503262661,
+        "false_positive_rate": 0.6854368932038835,
+        "false_negative_rate": 0.13884500614358433,
+        "true_positives": 4906.0,
+        "true_negatives": 1944.0,
+        "false_positives": 4236.0,
+        "false_negatives": 791.0
+      },
+      "calibration_rows": 7574,
+      "calibration_evaluation_rows": 11877,
+      "threshold_selection_rows": 11877,
+      "artifact": "delay_model.joblib"
+    },
+    "recurrence_30d": {
+      "model_name": "LogisticRegression",
+      "parameters": "{\"model__C\": 0.1, \"model__class_weight\": \"balanced\", \"model__penalty\": \"l2\"}",
+      "cv_average_precision_mean": 0.55974364101443,
+      "cv_average_precision_std": 0.1090256041859649,
+      "validation_average_precision": 0.4221092539320304,
+      "validation_f1_at_0_5": 0.4696449026345933,
+      "validation_balanced_accuracy_at_0_5": 0.5003215080594811,
+      "calibration_method": "sigmoid",
+      "threshold": 0.39,
+      "threshold_objective": "maximum F1 on later chronological validation block; ties nearest to 0.50",
+      "threshold_metrics": {
+        "threshold": 0.39,
+        "precision": 0.38956891963810536,
+        "recall": 0.7072463768115942,
+        "specificity": 0.5075139544869043,
+        "f1": 0.5024021962937543,
+        "f_beta_2": 0.6080744309685995,
+        "balanced_accuracy": 0.6073801656492492,
+        "false_positive_rate": 0.49248604551309577,
+        "false_negative_rate": 0.2927536231884058,
+        "true_positives": 732.0,
+        "true_negatives": 1182.0,
+        "false_positives": 1147.0,
+        "false_negatives": 303.0
+      },
+      "calibration_rows": 5710,
+      "calibration_evaluation_rows": 3364,
+      "threshold_selection_rows": 3364,
+      "artifact": "recurrence_model.joblib"
+    }
+  },
+  "baselines": {
+    "resolution": "global training median; category and category/borough candidates included in optimization table",
+    "delay": "DummyClassifier prior fitted on final eligible training partition",
+    "recurrence": "DummyClassifier prior fitted on known recurrence training rows"
+  },
+  "evaluation_metrics": {
+    "regression": [
+      "MAE",
+      "MSE",
+      "RMSE",
+      "R2",
+      "MedianAbsoluteError",
+      "RMSLE",
+      "interval_coverage",
+      "interval_width"
+    ],
+    "classification": [
+      "accuracy",
+      "balanced_accuracy",
+      "precision",
+      "recall",
+      "specificity",
+      "F1",
+      "ROC-AUC",
+      "average_precision",
+      "Brier",
+      "log_loss",
+      "confusion_matrix"
+    ]
+  },
+  "dependencies": {
+    "python": "3.10.11",
+    "scikit_learn": "1.7.2"
+  },
+  "model_selection_criteria": "For regression, use the one-standard-error shortlist from purged 3-fold temporal CV and select the lowest outer-validation MAE within that shortlist; fold MAE standard deviations were large and explicitly reported. For classification, rank candidates by purged-fold average precision. Outer validation selects calibration/thresholds and conformal radii. No test results used.",
+  "historical_limitations": [
+    "History covers 2023-01-01 through 2023-09-30 only; current NYC patterns are not validated.",
+    "Initial historical counts are left-censored by the extract start.",
+    "Recurrence means another similar report within the existing label definition, not proof of persistence.",
+    "Model performance is restricted to Water System and Street Light Condition complaints."
+  ],
+  "input_schema": {
+    "required_fields": [
+      "complaint_type",
+      "borough"
+    ],
+    "optional_submission_fields": [
+      "created_date",
+      "agency",
+      "descriptor",
+      "open_data_channel_type",
+      "incident_zip",
+      "council_district",
+      "police_precinct",
+      "latitude",
+      "longitude"
+    ],
+    "supported_complaint_types": [
+      "WATER SYSTEM",
+      "STREET LIGHT CONDITION"
+    ],
+    "unknown_optional_categories": "accepted and handled by fitted one-hot encoders",
+    "history": "strictly past-only from the historical extract; callers may supply an as-of timestamp",
+    "response_fields": [
+      "resolution_duration_hours",
+      "prediction_interval_80_hours",
+      "prediction_interval_90_hours",
+      "delay_probability",
+      "delay_classification",
+      "recurrence_probability",
+      "recurrence_classification",
+      "local_feature_contributions",
+      "model_version",
+      "limitations",
+      "historical_coverage"
+    ]
+  },
+  "historical_snapshot": {
+    "events_rows": 69688,
+    "closure_aggregate_rows": 65117,
+    "created_coverage_start": "2023-01-01 00:02:00+00:00",
+    "created_coverage_end": "2023-09-30 23:59:00+00:00",
+    "contains_request_ids": false,
+    "location_precision": "latitude/longitude rounded to 3 decimals",
+    "same_timestamp_policy": "event counts are stored per exact timestamp; inference includes only timestamps strictly earlier than request time",
+    "history_limits": [
+      "Training history begins at 2023-01-01; zero counts before history coverage mean no observed event in the extract, not no historical event.",
+      "Available data ends at 2023-09-30 and does not establish current NYC operating patterns.",
+      "Coordinate cells are approximate and can combine nearby or separate service locations."
+    ]
+  }
+}

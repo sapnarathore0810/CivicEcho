@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -76,7 +77,9 @@ class CivicEchoPredictor:
         self.recurrence=joblib.load(self.model_dir/"recurrence_model.joblib")
         self.lookup=HistoricalFeatureLookup(self.model_dir/"historical_snapshot")
         self.defaults=json.loads((self.model_dir/"inference_defaults.json").read_text(encoding="utf-8"))
-        self.importance=json.loads((ROOT/"reports/final/feature_importance.json").read_text(encoding="utf-8")) if (ROOT/"reports/final/feature_importance.json").exists() else {}
+        reports_dir=Path(os.getenv("CIVICECHO_REPORTS_DIR",ROOT/"reports/final"))
+        importance_path=reports_dir/"feature_importance.json"
+        self.importance=json.loads(importance_path.read_text(encoding="utf-8")) if importance_path.exists() else {}
 
     def _local_counterfactuals(self,frame: pd.DataFrame,target: str,model) -> list[dict]:
         fields=self.importance.get(target,{}).get("top_features",[])[:8]

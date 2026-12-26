@@ -1,0 +1,10 @@
+{
+  "known_rows": 58516,
+  "unknown_rows": 11817,
+  "class_counts": {
+    "0": 34775,
+    "1": 23741
+  },
+  "positive_rate": 0.4057180941964591,
+  "definition": "Repeat report within the recurrence labeling window; not proof of unresolved physical issue"
+}

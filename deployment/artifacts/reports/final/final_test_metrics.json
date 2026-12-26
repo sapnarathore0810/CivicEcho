@@ -1,0 +1,139 @@
+{
+  "split": "test",
+  "resolution": {
+    "mae": 503.894812968813,
+    "mse": 5234546.619050557,
+    "rmse": 2287.9131581094935,
+    "r2": -0.04736634156529074,
+    "adjusted_r2": null,
+    "median_absolute_error": 19.152626077449845,
+    "mape_percent_actual_at_least_one_hour": 136.3694912967853,
+    "mape_sample_size": 10960,
+    "rmsle_nonnegative_predictions": 2.338357359425667,
+    "negative_prediction_count": 0,
+    "raw_negative_predictions": 547,
+    "postprocessed_negative_predictions": 0,
+    "prediction_intervals": {
+      "80": {
+        "coverage": 0.6106167998793546,
+        "mean_width_hours": 67.70761261726999,
+        "sample_size": 13262
+      },
+      "90": {
+        "coverage": 0.721233599758709,
+        "mean_width_hours": 152.68321413350034,
+        "sample_size": 13262
+      }
+    },
+    "sample_size": 13262,
+    "global_median_baseline": {
+      "mae": 509.72629191172774,
+      "rmse": 2292.200008386074
+    },
+    "category_borough_median_baseline": {
+      "mae": 508.4639496305233,
+      "rmse": 2291.3053264203254
+    }
+  },
+  "classification": {
+    "delayed": {
+      "accuracy": 0.69650128185794,
+      "balanced_accuracy": 0.6071809311448672,
+      "precision": 0.7035772065432321,
+      "recall": 0.915020455873758,
+      "specificity": 0.29934140641597623,
+      "f1": 0.7954880341446064,
+      "f_beta_2": 0.8631411811405637,
+      "macro_f1": 0.6036478604158659,
+      "weighted_f1": 0.6593107309111302,
+      "mcc": 0.27903551029592827,
+      "true_positives": 7828,
+      "true_negatives": 1409,
+      "false_positives": 3298,
+      "false_negatives": 727,
+      "positive_prevalence": 0.6450761574423164,
+      "roc_auc": 0.7430325179418047,
+      "average_precision": 0.8279816025202418,
+      "precision_recall_auc": 0.8505585036304071,
+      "log_loss": 0.5746580425657528,
+      "brier_score": 0.19649393441381696,
+      "sample_size": 13262,
+      "threshold": 0.26,
+      "class_counts": {
+        "0": 4707,
+        "1": 8555
+      },
+      "confusion_matrix": [
+        [
+          1409,
+          3298
+        ],
+        [
+          727,
+          7828
+        ]
+      ],
+      "calibration_method": "isotonic",
+      "dummy_prior_baseline": {
+        "accuracy": 0.3549238425576836,
+        "balanced_accuracy": 0.5,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "average_precision": 0.6450761574423164,
+        "brier_score": 0.25005366675744334,
+        "log_loss": 0.6932545140797234
+      }
+    },
+    "recurrence_30d": {
+      "accuracy": 0.53392002734108,
+      "balanced_accuracy": 0.5273026697709093,
+      "precision": 0.525599128540305,
+      "recall": 0.3420166578061315,
+      "specificity": 0.7125886817356872,
+      "f1": 0.4143853998926463,
+      "f_beta_2": 0.3677030940405426,
+      "macro_f1": 0.5136569020324652,
+      "weighted_f1": 0.517202312823173,
+      "mcc": 0.05880294712957486,
+      "true_positives": 1930,
+      "true_negatives": 4319,
+      "false_positives": 1742,
+      "false_negatives": 3713,
+      "positive_prevalence": 0.48214285714285715,
+      "roc_auc": 0.5498732933236532,
+      "average_precision": 0.5162887638856268,
+      "precision_recall_auc": 0.5161873904738536,
+      "log_loss": 0.8307149442591766,
+      "brier_score": 0.306032029592645,
+      "sample_size": 11704,
+      "threshold": 0.39,
+      "class_counts": {
+        "0": 6061,
+        "1": 5643
+      },
+      "confusion_matrix": [
+        [
+          4319,
+          1742
+        ],
+        [
+          3713,
+          1930
+        ]
+      ],
+      "calibration_method": "sigmoid",
+      "dummy_prior_baseline": {
+        "accuracy": 0.5178571428571429,
+        "balanced_accuracy": 0.5,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "average_precision": 0.48214285714285715,
+        "brier_score": 0.26041599102718166,
+        "log_loss": 0.7147087542062577
+      }
+    }
+  },
+  "final_test_accessed": true,
+  "manifest_sha256": "33c609f26212531abb5c213f49f423991d731b89316c345867d7bb315f77fca9",
+  "evaluated_at_utc": "2026-12-22T07:45:14.420172+00:00"
+}

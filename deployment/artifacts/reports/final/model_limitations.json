@@ -1,0 +1,18 @@
+{
+  "historical_period": "2023-01-01 to 2023-09-30",
+  "categories": [
+    "Water System",
+    "Street Light Condition"
+  ],
+  "recurrence": "repeat similar report proxy, not physical persistence",
+  "cold_start": "history before 2023-01-01 unavailable",
+  "geography": "coordinates approximate; missing or unseen categories can reduce reliability",
+  "calibration": "development calibration only, temporal shift remains",
+  "intervals": "historical split-conformal intervals are not guaranteed under temporal dependence or distribution shift",
+  "test": "not evaluated until the frozen manifest was saved",
+  "duration_test_temporal_shift": "Test MAE 503.895 hours versus validation 42.689 hours; very long durations and distribution shift dominate mean error.",
+  "interval_test_shift": "Observed test coverage was 61.06% for nominal 80% and 72.12% for nominal 90%; validation conformal coverage did not transfer.",
+  "recurrence_temporal_cv": "After the actual 30-day purge, recurrence fold train sizes were 96, 1503 and 3767. The first fold is too small for a stable three-fold ranking.",
+  "recurrence_test_performance": "Test average precision 0.5163 versus prior dummy prevalence 0.4821; improvement is modest.",
+  "post_test_changes": "No models, thresholds or selection criteria changed after the one-time final test evaluation."
+}

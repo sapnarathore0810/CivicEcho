@@ -1,0 +1,138 @@
+{
+  "raw_shape": [
+    70333,
+    15
+  ],
+  "cleaned_shape": [
+    70333,
+    16
+  ],
+  "columns": [
+    "unique_key",
+    "created_date",
+    "closed_date",
+    "agency",
+    "agency_name",
+    "complaint_type",
+    "descriptor",
+    "incident_zip",
+    "borough",
+    "latitude",
+    "longitude",
+    "open_data_channel_type",
+    "status",
+    "council_district",
+    "police_precinct"
+  ],
+  "created_date_min": "2023-01-01 00:02:00+00:00",
+  "created_date_max": "2023-09-30 23:59:00+00:00",
+  "label_creation_end_exclusive": "2023-09-01",
+  "resolution_hours_summary": {
+    "count": 66307.0,
+    "mean": 433.0370662222691,
+    "std": 2298.093749872425,
+    "min": 0.0,
+    "25%": 0.36666666666666664,
+    "50%": 10.616666666666667,
+    "75%": 91.36666666666666,
+    "max": 32402.633333333335
+  },
+  "delay_threshold_hours_training_median": 6.483333333333333,
+  "target_counts": {
+    "resolution_eligible": 66307,
+    "delay_eligible": 66307,
+    "recurrence": {
+      "0": 34775,
+      "1": 23741,
+      "<NA>": 11817
+    }
+  },
+  "borough_counts": {
+    "BROOKLYN": 18890,
+    "QUEENS": 18719,
+    "BRONX": 15007,
+    "MANHATTAN": 11503,
+    "STATEN ISLAND": 6080,
+    "UNSPECIFIED": 134
+  },
+  "category_counts": {
+    "WATER SYSTEM": 43527,
+    "STREET LIGHT CONDITION": 26806
+  },
+  "missing_percent": {
+    "unique_key": 0.0,
+    "created_date": 0.0,
+    "closed_date": 0.7564016891075314,
+    "agency": 0.0,
+    "agency_name": 0.0,
+    "complaint_type": 0.0,
+    "descriptor": 0.0,
+    "incident_zip": 1.672045839079806,
+    "borough": 0.0,
+    "latitude": 2.8919568339186443,
+    "longitude": 2.8919568339186443,
+    "open_data_channel_type": 0.0,
+    "status": 0.0,
+    "council_district": 2.8919568339186443,
+    "police_precinct": 0.0,
+    "resolution_hours": 5.724197745013009
+  },
+  "splits": {
+    "resolution_hours": {
+      "train": 37870,
+      "validation": 11877,
+      "test": 13262,
+      "train_date_max": "2023-06-29 22:32:00+00:00",
+      "validation_date_min": "2023-06-30 00:11:00+00:00",
+      "validation_date_max": "2023-08-03 14:56:00+00:00",
+      "test_date_min": "2023-08-03 14:56:00+00:00",
+      "test_date_max": "2023-09-30 23:59:00+00:00"
+    },
+    "delayed": {
+      "train": 37870,
+      "validation": 11877,
+      "test": 13262,
+      "train_date_max": "2023-06-29 22:32:00+00:00",
+      "validation_date_min": "2023-06-30 00:11:00+00:00",
+      "validation_date_max": "2023-08-03 14:56:00+00:00",
+      "test_date_min": "2023-08-03 14:56:00+00:00",
+      "test_date_max": "2023-09-30 23:59:00+00:00"
+    },
+    "recurrence_30d": {
+      "train": 28547,
+      "validation": 3364,
+      "test": 11704,
+      "train_date_max": "2023-05-01 12:12:00+00:00",
+      "validation_date_min": "2023-05-30 23:25:00+00:00",
+      "validation_date_max": "2023-06-27 18:07:00+00:00",
+      "test_date_min": "2023-07-17 16:20:00+00:00",
+      "test_date_max": "2023-08-31 22:32:00+00:00"
+    }
+  },
+  "preprocessing": {
+    "resolution_hours": {
+      "features_after_encoding": 16,
+      "missing_after_imputation": 0
+    },
+    "delayed": {
+      "features_after_encoding": 16,
+      "missing_after_imputation": 0
+    },
+    "recurrence_30d": {
+      "features_after_encoding": 15,
+      "missing_after_imputation": 0
+    }
+  },
+  "feature_inputs": [
+    "month",
+    "day_of_week",
+    "hour",
+    "is_weekend",
+    "prior_similar_count",
+    "complaint_type",
+    "borough",
+    "season"
+  ],
+  "recurrence_note": "Only rows created before the label cutoff and closed at least 30 days before the last observed record, with valid coordinate and category keys, receive labels. Repeat report is not proof of persistent unresolved condition.",
+  "split_note": "Training duration/delay rows are purged unless closed by the validation creation boundary. Validation rows are purged unless closed by the test creation boundary. Recurrence requires closure plus 30 days by the next boundary."
+}
