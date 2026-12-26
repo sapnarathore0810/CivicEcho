@@ -1,18 +1,293 @@
+<div align="center">
+
+<img src="docs/assets/banners/civicecho-banner.svg" width="100%" alt="CivicEcho — Smarter Insights. Better Cities." />
+
 # CivicEcho
 
-## Stage 5 website
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1400&color=2563EB&center=true&vCenter=true&width=760&lines=AI-Powered+Civic+Intelligence;Predicting+Complaint+Resolution;Understanding+Delay+Risk;Discovering+Recurring+Civic+Issues;Explainable+Machine+Learning" width="760" alt="CivicEcho animated typing headline" />
 
-The Stage 5 application is available under `app/`. It includes a React/Vite frontend and a FastAPI backend that uses the frozen models and generated Stage 4 artifacts.
+<sub>Static fallback:</sub><br />
+<img src="docs/assets/banners/civicecho-typing.svg" width="760" alt="AI-Powered Civic Intelligence" />
 
-### Local startup
+**AI-powered public complaint duration, delay-risk, and reported-recurrence intelligence using real NYC 311 data.**
 
-Backend:
+[Project Overview](#project-overview) · [Screenshots](#website-screenshots) · [Models](#model-performance) · [Architecture](#system-architecture) · [Installation](#installation-and-local-execution) · [API](#api-endpoints)
 
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.backend.main:app --host 127.0.0.1 --port 8000
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwindcss&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![Recharts](https://img.shields.io/badge/Recharts-FF6384)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?logo=leaflet&logoColor=white)
+![SHAP](https://img.shields.io/badge/SHAP-Explainability-7C3AED)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?logo=pytest&logoColor=white)
+
+</div>
+
+<div align="center">
+
+| 70,333 | 3 | 2 | 32 |
+|---:|---:|---:|---:|
+| NYC 311 records | primary prediction systems | supported complaint categories | passing Python tests |
+
+</div>
+
+## Project overview
+
+CivicEcho is a reproducible supervised-learning project built around a bounded NYC 311 historical extract. It combines resolution-duration regression, project-defined delay classification, and reported-recurrence classification with a React/FastAPI application.
+
+**Reported recurrence** means a similar report was submitted again. It does **not** prove that the original condition persisted or was unresolved.
+
+## Live project demonstration
+
+<div align="center">
+<img src="docs/assets/demo/civicecho-demo.gif" width="100%" alt="CivicEcho website demonstration" />
+</div>
+
+This demonstration uses sequential screenshots of the running local application; it is not a simulated interface.
+
+## Table of contents
+
+- [Problem statement](#problem-statement)
+- [Key features](#key-features)
+- [Website screenshots](#website-screenshots)
+- [Dataset overview](#dataset-overview)
+- [Machine Learning implementation](#machine-learning-implementation)
+- [Model performance](#model-performance)
+- [Explainable AI](#explainable-ai)
+- [System architecture](#system-architecture)
+- [Machine Learning workflow](#machine-learning-workflow)
+- [Technology stack](#technology-stack)
+- [Repository structure](#repository-structure)
+- [Installation and local execution](#installation-and-local-execution)
+- [API endpoints](#api-endpoints)
+- [Testing and verification](#testing-and-verification)
+- [Responsible AI and limitations](#responsible-ai-and-limitations)
+- [Development roadmap](#development-roadmap)
+- [Future improvements](#future-improvements)
+- [Developer](#developer)
+- [Acknowledgments and data source](#acknowledgments-and-data-source)
+
+## Problem statement
+
+NYC 311 records contain high-volume public-service events with varied closure durations and reporting patterns. CivicEcho explores submission-time indicators for expected resolution duration, delay risk, and repeated reporting while making temporal leakage, label availability, uncertainty, and model limitations explicit.
+
+## Key features
+
+- Frozen-model complaint prediction through FastAPI.
+- Resolution duration, interval, delay-risk, recurrence-risk and local explanation outputs.
+- Historical aggregate City Analytics, filters and privacy-conscious geographic cells.
+- Interactive Model Performance and Prediction Insights views.
+- Strictly past-only historical feature lookup.
+- Historical replay/demonstration context for requests outside the feature-history period.
+- Light, responsive civic technology interface.
+
+## Website screenshots
+
+### Home
+
+<img src="docs/assets/screenshots/home-full.png" width="100%" alt="CivicEcho full home page" />
+
+### Complaint Prediction
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/screenshots/prediction-form.png" alt="Complaint Prediction form" /></td>
+<td width="50%"><img src="docs/assets/screenshots/prediction-results.png" alt="Successful prediction results" /></td>
+</tr>
+<tr>
+<td align="center">Complaint prediction form</td>
+<td align="center">Actual model-backed prediction results</td>
+</tr>
+</table>
+
+### City Analytics
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/screenshots/city-analytics.png" alt="City Analytics dashboard" /></td>
+<td width="50%"><img src="docs/assets/screenshots/geographic-map.png" alt="Geographic complaint map" /></td>
+</tr>
+<tr>
+<td align="center">Historical aggregate dashboard</td>
+<td align="center">Privacy-conscious geographic aggregate map</td>
+</tr>
+</table>
+
+### Model Performance and Insights
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/screenshots/model-performance.png" alt="Model Performance dashboard" /></td>
+<td width="50%"><img src="docs/assets/screenshots/prediction-insights.png" alt="Prediction Insights" /></td>
+</tr>
+<tr>
+<td align="center">Model performance</td>
+<td align="center">Feature importance and explanations</td>
+</tr>
+</table>
+
+### About
+
+<img src="docs/assets/screenshots/about.png" width="100%" alt="CivicEcho About page" />
+
+### Mobile
+
+<div align="center">
+<img src="docs/assets/screenshots/mobile.png" width="390" alt="CivicEcho mobile layout" />
+</div>
+
+## Dataset overview
+
+The Stage 1 source is [NYC 311 Service Requests from 2020 to Present](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9), dataset `erm2-nwe9`.
+
+- 70,333 downloaded records.
+- 2023-01-01 through 2023-09-30 snapshot.
+- 15-column source subset.
+- Supported categories: `WATER SYSTEM` and `STREET LIGHT CONDITION`.
+- All five boroughs represented in the sample.
+- 66,307 records have valid nonnegative resolution durations.
+- 23,741 recurrence positives, 34,775 negatives and 11,817 unknown recurrence labels are reported in the Stage 1 snapshot.
+
+The project uses label-availability purging for closure-derived targets and a recurrence 30-day post-closure horizon.
+
+## Machine Learning implementation
+
+<details>
+<summary>Implemented concepts and algorithms</summary>
+
+**Foundation:** NYC Open Data collection, cleaning, missing-value handling, EDA, submission-time/strict-past feature engineering, preprocessing and chronological splitting.
+
+**Regression:** dummy baselines, simple/multiple linear regression, NumPy gradient-descent implementations, SGD, polynomial regression, Ridge, Lasso, Elastic Net, KNN, decision trees and SVR; log1p target experiments were included.
+
+**Classification:** dummy baselines, logistic regression, NumPy gradient descent, KNN, Gaussian/Bernoulli/Multinomial Naive Bayes, decision trees, linear/kernel SVM, SGD and multiclass experiments.
+
+**Optimization:** Stage 4 chronological purged folds, feature-selection experiments, hyperparameter searches, imbalance comparisons, calibration and frozen final model selection.
+
+**Uncertainty and explainability:** conformal duration intervals, SHAP artifacts, permutation/native importance and local reference-replacement explanations.
+
+The implementation audit should be the source of truth for each notebook and module; the README does not claim every Stage 2/3 experiment is a deployed Stage 4 model.
+
+</details>
+
+## Model performance
+
+### Frozen final test
+
+| Target | Model/frozen result | Baseline/comparison | Limitation |
+|---|---|---|---|
+| Resolution duration | MAE 503.895 h; RMSE 2287.913 h; R² -0.0474 | Global median MAE 509.726 h; category/borough median MAE 508.464 h | Temporal shift and long-tail behavior dominate |
+| Delay | AP 0.8280; F1 0.7955; recall 0.9150; ROC-AUC 0.7430 | Dummy-prior AP 0.6451 | AP is ranking performance, not accuracy |
+| Recurrence | AP 0.5163; F1 0.4144; recall 0.3420; ROC-AUC 0.5499 | Dummy-prior AP 0.4821 | Modest improvement; repeated-report proxy |
+
+The 80% and 90% nominal interval test coverage was 61.06% and 72.12%, respectively. The intervals are not guarantees.
+
+<details>
+<summary>Selected Stage 4 development and validation results</summary>
+
+- Resolution: `SGDRegressor-enhanced`, Huber loss, alpha `0.0001`; development validation MAE 42.689 h, RMSE 94.916 h.
+- Delay: depth-15 entropy Decision Tree, minimum leaf 100; purged-CV AP 0.7574 ± 0.0078, development validation AP 0.6597; isotonic calibration; frozen threshold `0.26`.
+- Recurrence: balanced logistic regression, C `0.1`; sigmoid calibration; frozen threshold `0.39`.
+- Delay cutoff used by the project is approximately 6.4833 hours, derived on eligible training data; it is not an official service deadline.
+
+Stage 2, Stage 3, cross-validation and outer-validation results are not identical to final test results and should be read in their respective stages.
+
+</details>
+
+## Explainable AI
+
+Saved Stage 4 artifacts include SHAP mean-absolute summaries, permutation/native importance and local LIME outputs. The website also exposes model-specific one-feature reference-replacement sensitivity. Reference replacement is not additive SHAP or a causal statement.
+
+## System architecture
+
+```mermaid
+flowchart LR
+  A[React frontend] --> B[FastAPI backend]
+  B --> C[Input validation]
+  C --> D[Feature engineering]
+  D --> E[Trained ML pipelines]
+  E --> F[Predictions and explanations]
+  F --> G[User interface]
+  H[Saved JSON artifacts] --> B
 ```
 
-Frontend:
+## Machine Learning workflow
+
+```mermaid
+flowchart LR
+  A[NYC Open Data API] --> B[Data collection]
+  B --> C[Cleaning]
+  C --> D[EDA]
+  D --> E[Feature engineering]
+  E --> F[Chronological splitting]
+  F --> G[Regression and classification]
+  G --> H[Optimization]
+  H --> I[Final evaluation]
+  I --> J[Explainability]
+  J --> K[Website integration]
+```
+
+## Technology stack
+
+| Area | Technologies |
+|---|---|
+| Frontend | React, Vite, TypeScript, Tailwind CSS, React Router, Recharts, React Leaflet, Framer Motion, Lucide |
+| Backend | Python, FastAPI, Uvicorn, Pydantic |
+| ML | Pandas, NumPy, scikit-learn, Joblib, SHAP, LIME |
+| Quality | Pytest, Vite build, Oxlint |
+
+## Repository structure
+
+```text
+app/
+  backend/
+  frontend/
+docs/
+  assets/
+    banners/
+    screenshots/
+    demo/
+models/
+notebooks/
+reports/
+src/
+tests/
+```
+
+Large datasets and serialized model artifacts are intentionally not all tracked. Preserve or reproduce them locally as described below.
+
+## Installation and local execution
+
+### Clone
+
+```powershell
+git clone https://github.com/sapnarathore0810/CivicEcho.git
+cd CivicEcho
+```
+
+### Python environment
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+### Dataset and Stage 1
+
+Inspect `src/build_stage1.py` and related notebooks before running. A normal Stage 1 entry point is:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.build_stage1
+```
+
+### Frontend
 
 ```powershell
 cd app\frontend
@@ -20,135 +295,83 @@ npm install
 npm run dev
 ```
 
-The frontend development server proxies `/api` requests to `http://127.0.0.1:8000`.
+### Backend
 
-The Stage 5.1 fixes improve City Analytics resilience, chart schema handling, map marker limits, page-level error boundaries, loading and retry states, favicon/title/route scroll behavior, and explanation artifact mapping.
+From the repository root:
 
-### Stage 5.1 verification
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.backend.main:app --host 127.0.0.1 --port 8000
+```
 
-- Python ML tests: `32 passed`
-- Frontend production build: passed
-- Frontend lint: passed with React set-state-in-effect warnings
-- Browser verification: City Analytics remained mounted after asynchronous loading and a six-second stability wait; Prediction Insights populated global SHAP mean-absolute-artifact values
-- Current remaining concern: the frontend bundle remains above Vite's 500 KB warning threshold
+- Website: `http://localhost:5173`
+- Swagger: `http://127.0.0.1:8000/docs`
 
-## Stage 5.2
+The frontend development server proxies `/api` requests to port 8000.
 
-The existing full-stack application was extended in place:
+### Tests
 
-- Premium light-theme home, architecture and project showcase sections were added.
-- Complaint prediction includes example/reset controls, supported-category and borough selectors, location presets, numerical intervals and local reference-replacement explanations.
-- City Analytics includes source aggregate filters, loading/error/retry states and a privacy-conscious aggregate map.
-- Model Performance uses tabs and saved Stage 2/3/4/final-test artifacts instead of a raw manifest as its primary interface.
-- Prediction Insights maps global SHAP mean-absolute artifacts and preserves recent local prediction explanations in session storage.
-- Heavy analytics charts and maps are lazy-loaded. The production build no longer reports the 500 KB chunk warning.
-- Frontend lint passes without set-state-in-effect warnings.
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+cd app\frontend
+npm run lint
+npm run build
+```
 
-### Stage 5.2 verification performed
+## API endpoints
 
-- Python: 32 tests passed.
-- FastAPI smoke: health, analytics, models, insights and prediction endpoints returned 200.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Service health |
+| GET | `/api/schema` | Input/schema artifact |
+| POST | `/api/predict` | Frozen-model predictions |
+| GET | `/api/analytics` | Historical aggregate artifacts |
+| GET | `/api/models` | Model and evaluation artifacts |
+| GET | `/api/insights` | Explanation artifacts |
+
+## Testing and verification
+
+- Existing repository Python test run: **32 passed**.
+- FastAPI health/analytics/models/insights/prediction smoke checks used in Stage 5.2: 200 responses.
 - Frontend lint: passed.
 - Frontend production build: passed.
-- Browser: City Analytics remained mounted for 30 seconds, charts and aggregate map rendered, and no document-level horizontal overflow was observed.
-- Responsive browser pass: no document-level horizontal overflow at 375, 768, 1024 and 1440 px across all six routes.
-- Screenshot: About page captured from the running application.
+- Browser checks: City Analytics remained mounted for 30 seconds and no document-level horizontal overflow was observed in the recorded viewport pass.
 
-The full browser matrix and console history should be treated as partial: automated browser tooling was available, but complete console/network evidence for all routes and every interaction was not captured.
+## Responsible AI and limitations
 
-CivicEcho is a supervised-learning project using official NYC 311 service requests to study resolution duration, delay, and reported recurrence. Recurrence means a similar report was submitted again. It does not prove the original issue remained unresolved.
+- The 2023 snapshot is not validated for current service patterns.
+- Temporal shift materially affected regression test performance and interval coverage.
+- Recurrence is a repeated-report proxy, not physical remediation evidence.
+- Only Water System and Street Light Condition are supported and validated for the project.
+- Small temporal folds, especially recurrence, may be unstable.
+- Coordinates are approximate/privacy-rounded in public aggregates.
+- Outputs should not replace official NYC 311 channels or guide individual service decisions.
 
-## Current status
+## Development roadmap
 
-Stages 1 through 4 are implemented. Stage 4 froze three development-selected model systems and performed the authorized one-time final test evaluation. No Stage 5 server or frontend has been implemented.
+1. Foundation and data preparation — implemented.
+2. Regression — implemented.
+3. Classification — implemented.
+4. Optimization and explainability — implemented.
+5. Application and deployment preparation — implemented locally.
 
-The source is [NYC 311 Service Requests from 2020 to Present](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9), API dataset `erm2-nwe9`. NYC documents 44 available columns. CivicEcho downloaded a 15-column subset with **70,333 rows** from January 1 through September 30, 2023, selecting Water System and Street Light Condition reports across all five boroughs. See `data/processed/stage1_summary.json` for snapshot details.
+## Future improvements
 
-### Stage 1 targets
+- Add confirmed frontend-ready ROC, precision-recall and calibration visualizations.
+- Improve temporal robustness and interval coverage.
+- Extend supported categories only after separate validation.
+- Add deployment automation and environment configuration.
+- Improve route-level code splitting and component organization.
 
-- 66,307 records have valid nonnegative resolution durations in hours.
-- Delay uses a 6.4833-hour eligible-training median as a project-defined threshold, not an official service deadline. The Stage 3 audit corrected an earlier 8.3167-hour cutoff that was derived before the closure-availability purge.
-- Recurrence labels include 23,741 positives, 34,775 negatives, and 11,817 unknowns.
-- Closure-derived train labels are purged unless closed by the next partition boundary. This audit correction changed resolution and delay split sizes to 37,870 / 11,877 / 13,262. Recurrence splits remain 28,547 / 3,364 / 11,704 and require closure plus 30 days before the next boundary.
+## Developer
 
-### Stage 2 regression snapshot
+**Sapna Rathore**  
+Artificial Intelligence and Data Science undergraduate.
 
-The experiment suite evaluated **55 configurations** across dummy baselines, simple and multiple linear regression, NumPy gradient descent, SGDRegressor, polynomial regression, Ridge, Lasso, Elastic Net, KNN, decision trees, SVR, and a log1p target transform. The strongest validation MAE was the **median DummyRegressor at 44.194 hours**. Log1p linear regression had 44.201 hours, and RBF SVR had 44.311 hours using a 2,000-row training subset. No fitted model improved on the median baseline under the primary metric. R-squared values were mostly negative. These validation results are not a final production selection.
+- [GitHub profile](https://github.com/sapnarathore0810)
+- [CivicEcho repository](https://github.com/sapnarathore0810/CivicEcho)
 
-MAPE excludes validation observations below one hour to limit small-denominator distortion. Raw predictions remain in the comparison, with a separate nonnegative-clipped MAE for reference. Training and prediction times are local estimator timings and do not include input preprocessing.
+## Acknowledgments and data source
 
-Artifacts include 20 serialized regression models, comparison tables, subgroup errors, metadata, and 31 regression figures. Results are stored locally under `models/regression/`, `reports/regression/`, and `reports/figures/regression/` and are ignored by Git.
+Data source: [NYC 311 Service Requests from 2020 to Present](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9), NYC Open Data dataset `erm2-nwe9`.
 
-### Stage 3 classification snapshot
-
-Delay and recurrence are evaluated independently using training and validation only. Unknown recurrence labels remain excluded. The corrected delay threshold is derived from the final eligible duration-training partition. Current validation partitions contain 37,870 delay training rows / 11,877 validation rows and 28,547 recurrence training rows / 3,364 validation rows. Validation positive prevalence is 47.97% for delay and 30.77% for recurrence.
-
-Implemented families include three dummy baselines, L1/L2 logistic regression, NumPy batch gradient descent, KNN, Gaussian/Bernoulli/Multinomial Naive Bayes on compatible representations, single decision trees, linear and kernel SVM, SGD, training-only class weighting/resampling, and separate duration-tertile multiclass experiments. Each binary comparison contains 49 configurations; the multiclass comparison contains five. The leading validation average precision is 0.6773 for a depth-10 Gini tree on delay and 0.5547 for MultinomialNB on recurrence. Dummy baselines are at the respective validation prevalence (0.4797 and 0.3077). The top multiclass macro F1 is 0.4427 for distance-weighted KNN with k=15. Comparisons, validation scores, subgroup tables, thresholds, metadata, and light-theme figures are written under `reports/classification/` and `reports/figures/classification/`; experimental pipelines are under `models/classification/`. No final model or decision threshold is selected.
-
-## Project objectives and planned features
-
-Learn from a reproducible real-data workflow, prepare leakage-aware regression and classification targets, compare models, and later provide explanations and an interactive website. Future predictions should include resolution duration, delay risk, reported recurrence, reliability, and explanatory factors.
-
-## Future website architecture
-
-The final application is planned with React and Vite, Tailwind CSS, FastAPI, Python/scikit-learn, and Plotly or Recharts. It will use responsive light-theme layouts with off-white backgrounds, pastel blue/lavender/mint accents, white rounded cards, subtle shadows, Inter or Poppins typography, and restrained animation. Planned pages are Home, Complaint Prediction, City Analytics, Model Performance, Prediction Insights, and About. This application work is reserved for Stage 5.
-
-## Stage 4 optimization and frozen evaluation
-
-The Stage 4 audit preserved the chronological partitions and confirmed target availability, recurrence's complete post-closure 30-day window, strict past-only history, no request IDs in model features, and disjoint partitions. The eligible delay cutoff remains 6.4833 hours and is project-defined, not an official service deadline. The 33 engineered inputs include submission-time categorical/geographic fields, cyclical time features, past 7/14/30-day activity, and earlier observed closure aggregates. History covers only 2023-01-01 through 2023-09-30.
-
-Feature selectors (variance, correlation, F/ANOVA, mutual information, chi-square, L1, and RFE) were fit on a deterministic 5,000-row training-only sample and evaluated on separate validation data. They were experiments; the frozen regression model uses the complete enhanced schema. The selected L1 regression experiment reached validation MAE 42.332 hours. The leading delay selector was correlation filtering at AP 0.6918; the leading recurrence selector was chi-square at AP 0.5950. These do not replace temporal-search candidates.
-
-Three purged rolling-origin folds were used for model searches. Regression fold MAE was 73.24 ± 18.05 hours for enhanced Huber-loss SGD; validation MAE was 42.689 hours (RMSE 94.916). It improved on the global training median (44.194 validation MAE) and category/borough median (43.649). Since fold variation is large, the frozen rule uses the one-standard-error CV shortlist and selects its lowest validation-MAE candidate. The selected parameters are Huber loss and alpha 0.0001. Raw negative predictions were counted (937 in validation); inference clips duration estimates at zero.
-
-Delay selected a depth-15 entropy tree with minimum leaf size 100 (purged-fold AP 0.7574 ± 0.0078, validation AP 0.6597). Recurrence selected balanced logistic regression with C=0.1 (purged-fold AP 0.5597 ± 0.1090, validation AP 0.4221). After the actual 30-day purge, the first recurrence fold retained only 96 training rows. Its three-fold ranking is especially unstable and is a stated limitation. The held-out test was not used to change this selection.
-
-Outer-validation calibration selected isotonic delay probabilities and sigmoid recurrence probabilities. F1 thresholds are 0.26 for delay and 0.39 for recurrence. Validation F1 at those thresholds is 0.6612 and 0.5024. Split-conformal duration radii are 51.96 hours (80%) and 136.93 hours (90%); validation coverage was 80.01% and 90.01%.
-
-The model-selection manifest was frozen before test access (SHA-256 `33c609f26212531abb5c213f49f423991d731b89316c345867d7bb315f77fca9`). Test sizes were 13,262 duration, 13,262 delay, and 11,704 known recurrence rows.
-
-| Target | Frozen test result | Frozen baseline | Interpretation |
-| --- | ---: | ---: | --- |
-| Duration | MAE 503.895 h; RMSE 2,287.913 h; median AE 19.153 h | Global median MAE 509.726 h; category/borough median 508.464 h | Long-tail and temporal shift dominate mean error; R² is -0.0474. |
-| Delay | AP 0.8280; F1 0.7955; balanced accuracy 0.6072 | Prior dummy AP 0.6451 (test prevalence) | Ranking improves on the prevalence baseline; recall is 0.9150. |
-| Recurrence | AP 0.5163; F1 0.4144; balanced accuracy 0.5273 | Prior dummy AP 0.4821 (test prevalence) | Improvement over prevalence is modest; recall is 0.3420. |
-
-Duration interval coverage fell to 61.06% (nominal 80%) and 72.12% (nominal 90%) on test. This confirms that coverage did not hold under the observed temporal shift. No model or threshold was changed after this one-time evaluation.
-
-Stage 4 added reusable feature, temporal-validation, selection, optimization, calibration, uncertainty, diagnostics, explainability, freezing, evaluation, inference, and website-artifact modules under `src/`. Final bundles are under ignored `models/final/`. SHAP, LIME, permutation/native importance and partial-dependence outputs are under `reports/final/` and `reports/figures/explainability/`. Nineteen aggregated Stage 5 integration JSON artifacts are under `reports/final/`; geographic cells are rounded to 0.01 degrees and require at least five requests. The aggregation writes no individual identifiers.
-
-All Stage 4 notebooks 25–35 executed in order. The full suite passed: **32 passed**. A real inference smoke request returned predictions in historical-demonstration mode for 2023-10-01; current NYC service performance is unvalidated. Stage 5 remains separate.
-
-## Reproduction
-
-Use the existing `.venv` interpreter:
-
-```powershell
-.\.venv\Scripts\python.exe -m src.build_stage1
-.\.venv\Scripts\python.exe -m src.train_regression --families baseline simple linear gradient polynomial regularized knn tree svr target_transform --finalize
-.\.venv\Scripts\python.exe -m src.train_classification --audit --families baseline logistic knn naive_bayes tree svm sgd imbalance --multiclass --finalize
-.\.venv\Scripts\python.exe -m pytest -q
-```
-
-Stage 2 notebooks 06 through 14 and Stage 3 notebooks 15 through 24 contain the executed experiments. Run notebooks in numerical order. Notebook 24 writes the consolidated classification comparison and subgroup results. The Stage 1 notebooks remain 01 through 05.
-
-Stage 4 notebooks 25 through 35 contain optimization, diagnostics, calibration, explanation, model freeze, inference smoke and the one-time final test. Notebook 35 has an explicit guard and must not be rerun. Aggregate website artifacts can be regenerated without evaluating the test partition:
-
-```powershell
-.\.venv\Scripts\python.exe -c "from src.website_artifacts import build_website_artifacts; print(build_website_artifacts())"
-```
-
-The verified environment uses Python 3.10.11. To recreate it if needed:
-
-```powershell
-py -3.10 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-## Data and model limitations
-
-The dataset covers requests directed to city agencies and its contents can change. This sample is category-filtered and cannot represent all NYC requests or other cities. Coordinates can be missing or approximate. Agency closure is not proof of physical remediation. The duration distribution is strongly right-skewed and includes genuine long-duration cases. Several regression approaches produce negative raw predictions. The comparison reports these before optional nonnegative clipping. Kernel SVR uses a reproducible subset because of its computational cost.
-
-The existing `LICENSE` and Git remote are preserved. Changes are not committed or pushed automatically.
+No deployment URL is claimed. No credentials or personal information are embedded in the README assets.
